@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>﹒C𝓪d𝓶𝖎𝓸 48 .</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #f5c518;
+    --yellow-light: #ffe566;
+    --yellow-dark: #c49a00;
+    --yellow-pale: #fff8d6;
+    --yellow-glow: #ffd70044;
+    --bg: #0e0c07;
+    --bg2: #1a1608;
+    --bg3: #211d0a;
+    --text: #f0e6c0;
+    --text-dim: #a09060;
+    --border: #3a3010;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, #f5c51822 0%, transparent 70%),
+      radial-gradient(ellipse 30% 30% at 80% 80%, #c49a0011 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 150px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 16px 100px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 50px 0 32px;
+  }
+
+  .rp-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--yellow);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .element-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid var(--yellow);
+    padding: 12px 24px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 0 30px var(--yellow-glow), inset 0 0 20px #f5c51808;
+  }
+
+  .element-badge::before, .element-badge::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--yellow);
+  }
+  .element-badge::before { top: -4px; left: -4px; }
+  .element-badge::after { bottom: -4px; right: -4px; }
+
+  .element-number { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--yellow); letter-spacing: 3px; }
+  .element-symbol { font-family: 'Playfair Display', serif; font-size: 60px; font-weight: 700; color: var(--yellow-light); line-height: 1; text-shadow: 0 0 40px #f5c518aa; }
+  .element-name-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 4px; margin-top: 4px; }
+
+  .char-title { font-family: 'Playfair Display', serif; font-size: 38px; font-style: italic; color: var(--yellow-light); text-shadow: 0 0 20px #f5c51855; margin-bottom: 6px; }
+  .char-subtitle { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); letter-spacing: 3px; }
+
+  .divider {
+    display: flex; align-items: center; gap: 12px; margin: 24px 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), var(--yellow-dark), var(--border), transparent);
+  }
+  .divider-icon { color: var(--yellow); font-size: 14px; }
+
+  /* SEPARATOR styled like user's template */
+  .sep {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--yellow-dark);
+    letter-spacing: 2px;
+    margin: 28px 0 20px;
+  }
+
+  /* IMAGE SECTION */
+  .image-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .image-upload-box {
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+
+  .image-upload-box:hover { border-color: var(--yellow-dark); box-shadow: 0 0 20px var(--yellow-glow); }
+  .image-upload-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .image-upload-box input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 2; }
+
+  .upload-placeholder { text-align: center; pointer-events: none; }
+  .upload-icon { font-size: 28px; margin-bottom: 8px; color: var(--yellow-dark); }
+  .upload-text { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 2px; }
+  .image-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 3px; text-align: center; margin-top: 6px; text-transform: uppercase; }
+
+  /* SECTIONS */
+  .section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--yellow), transparent);
+  }
+
+  .section-title {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 4px;
+    color: var(--yellow); text-transform: uppercase; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* FIELD ROWS */
+  .field-row {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+
+  .field-icon-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    min-width: 130px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .field-arrow {
+    color: var(--yellow-dark);
+    font-size: 12px;
+  }
+
+  .field-star {
+    color: var(--yellow);
+    font-size: 12px;
+    margin-right: 4px;
+  }
+
+  [contenteditable] {
+    outline: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+    padding: 2px 4px;
+    border-radius: 2px;
+    min-width: 40px;
+  }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--yellow-dark); background: #f5c51808; }
+
+  .field-value { font-size: 17px; color: var(--text); flex: 1; }
+  .field-value.large { font-size: 22px; font-style: italic; color: var(--yellow-light); }
+
+  .text-block { font-size: 17px; line-height: 1.8; color: var(--text); min-height: 50px; width: 100%; }
+
+  /* PERCENT BAR */
+  .percent-row { margin-bottom: 14px; }
+  .percent-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .percent-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 2px; display: flex; align-items: center; gap: 6px; }
+  .percent-value { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--yellow); }
+  .percent-bar-bg { background: var(--bg3); border: 1px solid var(--border); height: 6px; border-radius: 3px; overflow: hidden; cursor: pointer; }
+  .percent-bar-fill { height: 100%; background: linear-gradient(to right, var(--yellow-dark), var(--yellow)); border-radius: 3px; transition: width 0.3s; }
+
+  /* TAGS */
+  .tags-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .tag { background: var(--bg3); border: 1px solid var(--border); padding: 4px 12px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 1px; cursor: text; transition: border-color 0.2s; }
+  .tag:focus { border-color: var(--yellow-dark); outline: none; color: var(--text); }
+  .add-tag { background: transparent; border: 1px dashed var(--border); padding: 4px 12px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); cursor: pointer; transition: all 0.2s; }
+  .add-tag:hover { border-color: var(--yellow-dark); color: var(--yellow); }
+
+  /* LIST ITEMS */
+  .list-item { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 16px; color: var(--text); }
+  .list-item::before { content: '★'; color: var(--yellow-dark); font-size: 9px; flex-shrink: 0; }
+
+  /* ADD BUTTONS */
+  .add-btn { background: transparent; border: 1px dashed var(--border); width: 100%; padding: 10px; color: var(--text-dim); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; text-align: center; margin-top: 8px; }
+  .add-btn:hover { border-color: var(--yellow-dark); color: var(--yellow); background: var(--bg3); }
+
+  /* TWO COLS */
+  .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ABILITY */
+  .ability { border-left: 2px solid var(--yellow-dark); padding: 10px 14px; margin-bottom: 10px; background: var(--bg3); }
+  .ability-name { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--yellow-light); margin-bottom: 4px; }
+  .ability-desc { font-size: 15px; color: var(--text-dim); line-height: 1.6; }
+
+  /* EDIT HINT */
+  .edit-hint { position: fixed; bottom: 16px; right: 16px; background: var(--bg2); border: 1px solid var(--border); padding: 8px 14px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 2px; z-index: 100; }
+
+  @media (max-width: 600px) {
+    .image-section { grid-template-columns: 1fr; }
+    .two-cols { grid-template-columns: 1fr; }
+    .char-title { font-size: 28px; }
+    .element-symbol { font-size: 44px; }
+    .field-icon-label { min-width: 100px; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="rp-title">┄┄➤﹒ꗃ⃘☁️㇏𑇍﹒Ficha Rp﹒𐙚¡ᩧ⊹</div>
+    <div class="element-badge">
+      <div class="element-number">Nº 48</div>
+      <div class="element-symbol">Cd</div>
+      <div class="element-name-label">Cádmio · Grupo 12</div>
+    </div>
+    <div class="char-title" contenteditable="true">﹒C𝓪d𝓶𝖎𝓸 .</div>
+    <div class="char-subtitle" contenteditable="true">FICHA DE PERSONAGEM · RPG</div>
+  </div>
+
+  <div class="sep">⏝︶⏝︶⏝︶⏝︶⏝︶</div>
+
+  <!-- FOTO/GIF -->
+  <div class="image-section">
+    <div>
+      <div class="image-upload-box" id="img1box">
+        <input type="file" accept="image/*" onchange="loadImage(this,'img1box')">
+        <div class="upload-placeholder">
+          <div class="upload-icon">🖼</div>
+          <div class="upload-text">FOTO / GIF</div>
+          <div class="upload-text" style="margin-top:4px;font-size:9px;">forma humana</div>
+        </div>
+      </div>
+      <div class="image-label">𝆹𝅥︶﹒૮🗞️୭﹒Foto/Gif﹒ਏਓ</div>
+    </div>
+    <div>
+      <div class="image-upload-box" id="img2box">
+        <input type="file" accept="image/*" onchange="loadImage(this,'img2box')">
+        <div class="upload-placeholder">
+          <div class="upload-icon">✨</div>
+          <div class="upload-text">FOTO / GIF</div>
+          <div class="upload-text" style="margin-top:4px;font-size:9px;">forma criatura</div>
+        </div>
+      </div>
+      <div class="image-label">𝆹𝅥︶﹒૮🗞️୭﹒Foto/Gif﹒ਏਓ</div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">🟡</span></div>
+
+  <!-- INFORMAÇÕES BÁSICAS -->
+  <div class="section">
+    <div class="section-title">凍﹑𐚱 Informações Básicas</div>
+
+    <div class="field-row">
+      <span class="field-icon-label">🔪 𝙉ome</span>
+      <span class="field-arrow">→</span>
+      <span class="field-star">★</span>
+      <span class="field-value large" contenteditable="true">Cádmio</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-icon-label">🪽 𝙄dade</span>
+      <span class="field-arrow">→</span>
+      <span class="field-star">★</span>
+      <span class="field-value" contenteditable="true">4 anos</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-icon-label">🪨 𝙂ênero</span>
+      <span class="field-arrow">→</span>
+      <span class="field-star">★</span>
+      <span class="field-value" contenteditable="true">Clique para editar</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-icon-label">🚬 𝙋ronomes</span>
+      <span class="field-arrow">→</span>
+      <span class="field-star">★</span>
+      <span class="field-value" contenteditable="true">Clique para editar</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-icon-label">🥈 𝘼pelidos</span>
+      <span class="field-arrow">→</span>
+      <span class="field-star">★</span>
+      <span class="field-value" contenteditable="true">Clique para editar</span>
+    </div>
+  </div>
+
+  <!-- PERSONALIDADE -->
+  <div class="section">
+    <div class="section-title">⩶🩶 𝙋ersonalidade</div>
+    <div class="field-arrow" style="margin-bottom:8px;font-size:12px;color:var(--yellow-dark);">→ ★</div>
+    <div class="text-block" contenteditable="true">Hiperativo e cheio de energia como uma bateria — mas quando cansa, apaga de vez. Teimoso e resistente, não aceita "não" fácil. Grudento, deixa a mãozinha amarelada em tudo que toca. Criativo e expressivo, deixa marcas por onde passa.</div>
+  </div>
+
+  <div class="sep">𝅭ㅤ⎯⎯ㅤ୨ 🪦 ୧ㅤ⎯ㅤ𝅭</div>
+
+  <!-- RELAÇÕES / GOSTOS / DESGOSTOS -->
+  <div class="section">
+    <div class="section-title">🎲 𝙍elações</div>
+    <div id="relations-list">
+      <div class="list-item"><span contenteditable="true">Clique para editar</span></div>
+      <div class="list-item"><span contenteditable="true">Clique para editar</span></div>
+    </div>
+    <button class="add-btn" onclick="addListItem('relations-list')">+ adicionar relação</button>
+  </div>
+
+  <div class="two-cols">
+    <div class="section">
+      <div class="section-title">🕸️ 𝙂ostos</div>
+      <div id="likes-list">
+        <div class="list-item"><span contenteditable="true">Tintas e cores</span></div>
+        <div class="list-item"><span contenteditable="true">Deixar marcas</span></div>
+        <div class="list-item"><span contenteditable="true">Clique para editar</span></div>
+      </div>
+      <button class="add-btn" onclick="addListItem('likes-list')">+ adicionar</button>
+    </div>
+    <div class="section">
+      <div class="section-title">♟️ 𝘿esgostos</div>
+      <div id="dislikes-list">
+        <div class="list-item"><span contenteditable="true">Ser segurado forte</span></div>
+        <div class="list-item"><span contenteditable="true">Clique para editar</span></div>
+        <div class="list-item"><span contenteditable="true">Clique para editar</span></div>
+      </div>
+      <button class="add-btn" onclick="addListItem('dislikes-list')">+ adicionar</button>
+    </div>
+  </div>
+
+  <div class="sep">𝅭ㅤ⎯⎯ㅤ୨ 🪦 ୧ㅤ⎯ㅤ𝅭</div>
+
+  <!-- MINÉRIO / RADIAÇÃO / EFEITOS -->
+  <div class="section">
+    <div class="section-title">💍 𝙈inério</div>
+    <div class="field-row">
+      <span class="field-arrow">→ ★</span>
+      <span class="field-value" contenteditable="true">Cádmio (Cd)</span>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);">%</span>
+    </div>
+
+    <!-- RADIAÇÃO COM BARRA -->
+    <div style="margin-top:16px;">
+      <div class="section-title" style="margin-bottom:12px;">🕯️ 𝙉ível de 𝙍adiação</div>
+      <div class="percent-row">
+        <div class="percent-label-row">
+          <span class="percent-label">→ ★ Radiação</span>
+          <span class="percent-value" id="rad-val">50%</span>
+        </div>
+        <div class="percent-bar-bg" onclick="adjustPercent(event, 'rad-fill', 'rad-val')">
+          <div class="percent-bar-fill" id="rad-fill" style="width:50%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EFEITOS COLATERAIS -->
+  <div class="section">
+    <div class="section-title">🔍 𝙀feitos 𝘾olaterais</div>
+    <div id="effects-list">
+      <div class="list-item"><span contenteditable="true">Hipersensibilidade de contato — pele fica amarelada onde toca por muito tempo</span></div>
+      <div class="list-item"><span contenteditable="true">Mancha amarelada em tudo que segura por tempo demais</span></div>
+      <div class="list-item"><span contenteditable="true">Clique para editar</span></div>
+    </div>
+    <button class="add-btn" onclick="addListItem('effects-list')">+ adicionar efeito</button>
+  </div>
+
+  <div class="sep">𝅭ㅤ⎯⎯ㅤ୨ 🪦 ୧ㅤ⎯ㅤ𝅭</div>
+
+  <!-- DESCRIÇÃO FÍSICA -->
+  <div class="section">
+    <div class="section-title">🎱 𝘿escrição 𝙁ísica</div>
+    <div class="text-block" contenteditable="true">Pele com tom amarelado-dourado, como se tivesse um brilho suave de pigmento. Cabelo amarelo-ouro bagunçado. Olhos âmbar ou amarelo-mel bem expressivos. Corpinho de criança de 4 anos. Quando segura algo por muito tempo, a pele do lugar fica com um tom amarelado-esverdeado e coça um pouquinho.</div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">⚗</span></div>
+
+  <!-- HABILIDADES -->
+  <div class="section">
+    <div class="section-title">⚡ Habilidades</div>
+    <div id="abilities-list">
+      <div class="ability">
+        <div class="ability-name" contenteditable="true">Marca Amarela</div>
+        <div class="ability-desc" contenteditable="true">Tudo que toca por tempo demais fica com uma mancha amarelada. Inofensiva, mas difícil de tirar.</div>
+      </div>
+      <div class="ability">
+        <div class="ability-name" contenteditable="true">Carga de Bateria</div>
+        <div class="ability-desc" contenteditable="true">Fica extremamente energético por um período, depois colapsa e dorme profundamente.</div>
+      </div>
+      <div class="ability">
+        <div class="ability-name" contenteditable="true">Resistência à Corrosão</div>
+        <div class="ability-desc" contenteditable="true">Teimoso e resistente. Difícil de dobrar ou convencer quando decide algo.</div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="addAbility()">+ adicionar habilidade</button>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div class="section">
+    <div class="section-title">📜 Histórico / Lore</div>
+    <div class="text-block" contenteditable="true">Escreva o histórico do personagem aqui. De onde ele vem, como surgiu, qual é sua história no RPG...</div>
+  </div>
+
+  <!-- TAGS -->
+  <div class="section">
+    <div class="section-title">🏷 Tags</div>
+    <div class="tags-container" id="tags-container">
+      <span class="tag" contenteditable="true">Radioativo</span>
+      <span class="tag" contenteditable="true">Amarelo</span>
+      <span class="tag" contenteditable="true">Elemento 48</span>
+      <span class="tag" contenteditable="true">Criança</span>
+      <span class="tag" contenteditable="true">Tinta</span>
+      <span class="tag" contenteditable="true">Cádmio</span>
+      <button class="add-tag" onclick="addTag()">+ tag</button>
+    </div>
+  </div>
+
+  <!-- NOTAS -->
+  <div class="section">
+    <div class="section-title">📝 Notas Extras</div>
+    <div class="text-block" contenteditable="true">Qualquer coisa extra que queira anotar sobre o personagem...</div>
+  </div>
+
+</div>
+
+<div class="edit-hint">✏ CLIQUE EM QUALQUER TEXTO PARA EDITAR</div>
+
+<script>
+function loadImage(input, boxId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const box = document.getElementById(boxId);
+    box.querySelector('.upload-placeholder').style.display = 'none';
+    let img = box.querySelector('img');
+    if (!img) { img = document.createElement('img'); box.appendChild(img); }
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function addAbility() {
+  const list = document.getElementById('abilities-list');
+  const div = document.createElement('div');
+  div.className = 'ability';
+  div.innerHTML = `<div class="ability-name" contenteditable="true">Nome da Habilidade</div><div class="ability-desc" contenteditable="true">Descrição...</div>`;
+  list.appendChild(div);
+  div.querySelector('.ability-name').focus();
+}
+
+function addListItem(listId) {
+  const list = document.getElementById(listId);
+  const div = document.createElement('div');
+  div.className = 'list-item';
+  div.innerHTML = `<span contenteditable="true">Novo item</span>`;
+  list.appendChild(div);
+  div.querySelector('span').focus();
+}
+
+function addTag() {
+  const container = document.getElementById('tags-container');
+  const btn = container.querySelector('.add-tag');
+  const span = document.createElement('span');
+  span.className = 'tag';
+  span.contentEditable = true;
+  span.textContent = 'nova tag';
+  container.insertBefore(span, btn);
+  span.focus();
+  const range = document.createRange();
+  range.selectNodeContents(span);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(range);
+}
+
+function adjustPercent(e, fillId, valId) {
+  const bar = e.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  const pct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+  document.getElementById(fillId).style.width = pct + '%';
+  document.getElementById(valId).textContent = pct + '%';
+}
+</script>
+</body>
+</html>
